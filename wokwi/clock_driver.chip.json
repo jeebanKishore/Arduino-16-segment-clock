@@ -1,0 +1,11 @@
+{
+  "name": "clock_driver",
+  "author": "Arduino-16-segment-clock",
+  "pins": [
+    "A0", "A1", "A2", "A3",
+    "IN_A", "IN_B", "IN_C", "IN_D", "IN_E", "IN_F", "IN_G", "IN_DP",
+    "OUT_A", "OUT_B", "OUT_C", "OUT_D", "OUT_E", "OUT_F", "OUT_G", "OUT_DP",
+    "DIG0", "DIG1", "DIG2", "DIG3", "DIG4", "DIG5", "DIG6", "DIG7",
+    "DIG8", "DIG9", "DIG10", "DIG11", "DIG12", "DIG13", "DIG14", "DIG15"
+  ]
+}

@@ -1,0 +1,1017 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1180" width="1600" height="1180" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .grid { stroke: #1e293b; stroke-width: 1; }
+      .title { fill: #f8fafc; font-size: 24px; font-weight: 700; }
+      .subtitle { fill: #94a3b8; font-size: 13px; }
+      .box { fill: #1e293b; stroke: #475569; stroke-width: 2; rx: 10; }
+      .mcu { fill: #172554; stroke: #3b82f6; stroke-width: 2.5; rx: 10; }
+      .sensor { fill: #14532d; stroke: #22c55e; stroke-width: 2; rx: 10; }
+      .rtc { fill: #3b0764; stroke: #a855f7; stroke-width: 2; rx: 10; }
+      .disp { fill: #180c08; stroke: #f97316; stroke-width: 2; rx: 8; }
+      .decoder { fill: #0f2933; stroke: #06b6d4; stroke-width: 2.2; rx: 10; }
+      .uln { fill: #172033; stroke: #f97316; stroke-width: 2; rx: 10; }
+      .box-title { fill: #f8fafc; font-size: 15px; font-weight: 700; }
+      .box-sub { fill: #cbd5e1; font-size: 11px; }
+      .pin-label { fill: #e2e8f0; font-size: 11px; font-family: Consolas, Monaco, monospace; }
+      .pin-sm { fill: #cbd5e1; font-size: 9.5px; font-family: Consolas, Monaco, monospace; }
+      .wire-seg { stroke: #f97316; stroke-width: 1.7; fill: none; }
+      .wire-addr { stroke: #06b6d4; stroke-width: 1.8; fill: none; }
+      .wire-i2c { stroke: #a855f7; stroke-width: 2.2; fill: none; }
+      .wire-adc { stroke: #22c55e; stroke-width: 2.2; fill: none; }
+      .wire-uart { stroke: #eab308; stroke-width: 2; stroke-dasharray: 5,4; fill: none; }
+      .wire-pwr { stroke: #ef4444; stroke-width: 1.8; fill: none; }
+      .wire-gnd { stroke: #64748b; stroke-width: 1.8; fill: none; }
+      .wire-drv { stroke: #f43f5e; stroke-width: 1.8; fill: none; }
+      .badge { fill: #0f172a; stroke: #475569; stroke-width: 1; rx: 4; }
+      .resistor { fill: #334155; stroke: #f97316; stroke-width: 1.4; rx: 2; }
+      .resistor-b { fill: #334155; stroke: #06b6d4; stroke-width: 1.2; rx: 2; }
+      .q-pnp { fill: #0f172a; stroke: #f43f5e; stroke-width: 1.5; }
+      .q-npn { fill: #0f172a; stroke: #f97316; stroke-width: 1.5; }
+      .legend-text { fill: #cbd5e1; font-size: 12px; }
+    </style>
+    <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" class="grid"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1180" class="bg"/>
+  <rect width="1600" height="1180" fill="url(#smallGrid)" opacity="0.4"/>
+
+  <text x="40" y="42" class="title">Arduino 16-Digit 7-Segment Clock — Full Hardware Schematic</text>
+  <text x="40" y="64" class="subtitle">ATmega328P (Arduino Pro Mini) • High-Side: 2× 3-to-8 Decoders (Shared A0–A2, PB5 Bank Select) + 16× 1kΩ + 16× BC557 (PNP) • Low-Side: ULN2003 (A–G) + BC547 (DP) + 220Ω</text>
+
+  <!-- Top +5V Power Rail -->
+  <line x1="40" y1="88" x2="1560" y2="88" class="wire-pwr"/>
+  <rect x="48" y="77" width="76" height="20" class="badge"/>
+  <text x="56" y="91" class="pin-label" fill="#fca5a5">+5V (VCC)</text>
+
+  <!-- ===================== TOP LEFT: DS3231, IR SENSOR, UART ===================== -->
+  <rect x="40" y="115" width="230" height="120" class="rtc"/>
+  <text x="56" y="140" class="box-title">DS3231 RTC Module</text>
+  <text x="56" y="157" class="box-sub">I2C 0x68 (400 kHz) • Temp Sensor</text>
+  <text x="232" y="182" class="pin-label">VCC</text><circle cx="270" cy="178" r="3.5" fill="#ef4444"/>
+  <text x="232" y="200" class="pin-label">GND</text><circle cx="270" cy="196" r="3.5" fill="#64748b"/>
+  <text x="232" y="218" class="pin-label">SDA</text><circle cx="270" cy="214" r="3.5" fill="#a855f7"/>
+  <text x="232" y="232" class="pin-label">SCL</text><circle cx="270" cy="228" r="3.5" fill="#a855f7"/>
+  <path d="M 270 178 L 292 178 L 292 88" class="wire-pwr"/>
+  <path d="M 270 196 L 284 196 L 284 375 L 330 375" class="wire-gnd"/>
+
+  <rect x="40" y="250" width="230" height="110" class="sensor"/>
+  <text x="56" y="275" class="box-title">IR Proximity Sensor</text>
+  <text x="56" y="292" class="box-sub">Active-LOW Analog (5-20 / 700+)</text>
+  <text x="232" y="314" class="pin-label">VCC</text><circle cx="270" cy="310" r="3.5" fill="#ef4444"/>
+  <text x="232" y="332" class="pin-label">GND</text><circle cx="270" cy="328" r="3.5" fill="#64748b"/>
+  <text x="232" y="350" class="pin-label">OUT</text><circle cx="270" cy="346" r="3.5" fill="#22c55e"/>
+  <path d="M 270 310 L 302 310 L 302 88" class="wire-pwr"/>
+  <path d="M 270 328 L 284 328" class="wire-gnd"/>
+
+  <rect x="40" y="372" width="230" height="58" class="box"/>
+  <text x="56" y="395" class="box-title">USB-TTL UART (9600)</text>
+  <text x="56" y="413" class="pin-sm" fill="#fde047">T YY MM DD HH MM SS W</text>
+  <circle cx="270" cy="401" r="3.5" fill="#eab308"/>
+
+  <!-- ===================== TOP CENTER: ARDUINO PRO MINI ===================== -->
+  <rect x="330" y="115" width="320" height="315" class="mcu"/>
+  <text x="415" y="142" class="box-title">Arduino Pro Mini</text>
+  <text x="400" y="159" class="box-sub">ATmega328P • 5V / 16 MHz</text>
+  <path d="M 490 115 L 490 88" class="wire-pwr"/>
+  <text x="497" y="106" class="pin-label">VCC</text>
+
+  <circle cx="330" cy="214" r="3.5" fill="#a855f7"/><text x="340" y="218" class="pin-label">A4 (SDA)</text>
+  <circle cx="330" cy="232" r="3.5" fill="#a855f7"/><text x="340" y="236" class="pin-label">A5 (SCL)</text>
+  <circle cx="330" cy="346" r="3.5" fill="#22c55e"/><text x="340" y="350" class="pin-label">A7 (ADC7)</text>
+  <circle cx="330" cy="401" r="3.5" fill="#eab308"/><text x="340" y="405" class="pin-label">D0/D1 (UART)</text>
+
+  <path d="M 274 214 L 326 214" class="wire-i2c"/>
+  <path d="M 274 228 L 310 228 L 310 232 L 326 232" class="wire-i2c"/>
+  <path d="M 274 346 L 326 346" class="wire-adc"/>
+  <path d="M 274 401 L 326 401" class="wire-uart"/>
+
+  <text x="505" y="176" class="box-sub">Segment Sink Outputs</text>
+
+  <!-- ===================== LOW-SIDE SINK (MOVED RIGHT PAST x=755: x=780..1090) ===================== -->
+  <rect x="780" y="115" width="310" height="218" class="uln"/>
+  <text x="798" y="140" class="box-title">ULN2003 (Low-Side Sink: A–G)</text>
+  <text x="798" y="157" class="box-sub">7 Darlington Sink Channels → GND</text>
+  <text x="798" y="322" class="pin-sm" fill="#94a3b8">Pin 8 → GND (Common Emitter Sink)</text>
+  <line x1="1055" y1="333" x2="1055" y2="352" class="wire-gnd"/>
+  <line x1="1045" y1="352" x2="1065" y2="352" class="wire-gnd"/>
+  <line x1="1049" y1="357" x2="1061" y2="357" class="wire-gnd"/>
+
+  <!-- BC547 NPN for DP (8th line) — clean layout with zero text overlap -->
+  <rect x="780" y="344" width="310" height="92" class="uln"/>
+  <text x="798" y="365" class="box-title">BC547 NPN (Low-Side Sink: DP)</text>
+  <text x="798" y="381" class="box-sub">8th Segment Line (Dots)</text>
+  <circle cx="650" cy="186" r="3.5" fill="#f97316"/>
+  <text x="550" y="190" class="pin-label">D2 (PD2) → A</text>
+  <path d="M 654 186 L 776 186" class="wire-seg"/>
+  <circle cx="780" cy="186" r="3" fill="#f97316"/>
+  <text x="790" y="190" class="pin-sm">IN1 ─► [Darlington] ─► OUT1</text>
+  <circle cx="1090" cy="186" r="3" fill="#f97316"/>
+  <path d="M 1094 186 L 1130 186" class="wire-seg"/>
+  <rect x="1130" y="181" width="32" height="10" class="resistor"/>
+  <path d="M 1162 186 L 1525 186 L 1525 832" class="wire-seg"/>
+  <circle cx="1525" cy="832" r="2.8" fill="#f97316"/>
+  <circle cx="650" cy="206" r="3.5" fill="#f97316"/>
+  <text x="550" y="210" class="pin-label">D3 (PD3) → B</text>
+  <path d="M 654 206 L 776 206" class="wire-seg"/>
+  <circle cx="780" cy="206" r="3" fill="#f97316"/>
+  <text x="790" y="210" class="pin-sm">IN2 ─► [Darlington] ─► OUT2</text>
+  <circle cx="1090" cy="206" r="3" fill="#f97316"/>
+  <path d="M 1094 206 L 1130 206" class="wire-seg"/>
+  <rect x="1130" y="201" width="32" height="10" class="resistor"/>
+  <path d="M 1162 206 L 1511 206 L 1511 842" class="wire-seg"/>
+  <circle cx="1511" cy="842" r="2.8" fill="#f97316"/>
+  <circle cx="650" cy="226" r="3.5" fill="#f97316"/>
+  <text x="550" y="230" class="pin-label">D4 (PD4) → C</text>
+  <path d="M 654 226 L 776 226" class="wire-seg"/>
+  <circle cx="780" cy="226" r="3" fill="#f97316"/>
+  <text x="790" y="230" class="pin-sm">IN3 ─► [Darlington] ─► OUT3</text>
+  <circle cx="1090" cy="226" r="3" fill="#f97316"/>
+  <path d="M 1094 226 L 1130 226" class="wire-seg"/>
+  <rect x="1130" y="221" width="32" height="10" class="resistor"/>
+  <path d="M 1162 226 L 1497 226 L 1497 852" class="wire-seg"/>
+  <circle cx="1497" cy="852" r="2.8" fill="#f97316"/>
+  <circle cx="650" cy="246" r="3.5" fill="#f97316"/>
+  <text x="550" y="250" class="pin-label">D5 (PD5) → D</text>
+  <path d="M 654 246 L 776 246" class="wire-seg"/>
+  <circle cx="780" cy="246" r="3" fill="#f97316"/>
+  <text x="790" y="250" class="pin-sm">IN4 ─► [Darlington] ─► OUT4</text>
+  <circle cx="1090" cy="246" r="3" fill="#f97316"/>
+  <path d="M 1094 246 L 1130 246" class="wire-seg"/>
+  <rect x="1130" y="241" width="32" height="10" class="resistor"/>
+  <path d="M 1162 246 L 1483 246 L 1483 862" class="wire-seg"/>
+  <circle cx="1483" cy="862" r="2.8" fill="#f97316"/>
+  <circle cx="650" cy="266" r="3.5" fill="#f97316"/>
+  <text x="550" y="270" class="pin-label">D6 (PD6) → E</text>
+  <path d="M 654 266 L 776 266" class="wire-seg"/>
+  <circle cx="780" cy="266" r="3" fill="#f97316"/>
+  <text x="790" y="270" class="pin-sm">IN5 ─► [Darlington] ─► OUT5</text>
+  <circle cx="1090" cy="266" r="3" fill="#f97316"/>
+  <path d="M 1094 266 L 1130 266" class="wire-seg"/>
+  <rect x="1130" y="261" width="32" height="10" class="resistor"/>
+  <path d="M 1162 266 L 1469 266 L 1469 872" class="wire-seg"/>
+  <circle cx="1469" cy="872" r="2.8" fill="#f97316"/>
+  <circle cx="650" cy="286" r="3.5" fill="#f97316"/>
+  <text x="550" y="290" class="pin-label">D7 (PD7) → F</text>
+  <path d="M 654 286 L 776 286" class="wire-seg"/>
+  <circle cx="780" cy="286" r="3" fill="#f97316"/>
+  <text x="790" y="290" class="pin-sm">IN6 ─► [Darlington] ─► OUT6</text>
+  <circle cx="1090" cy="286" r="3" fill="#f97316"/>
+  <path d="M 1094 286 L 1130 286" class="wire-seg"/>
+  <rect x="1130" y="281" width="32" height="10" class="resistor"/>
+  <path d="M 1162 286 L 1455 286 L 1455 882" class="wire-seg"/>
+  <circle cx="1455" cy="882" r="2.8" fill="#f97316"/>
+  <circle cx="650" cy="306" r="3.5" fill="#f97316"/>
+  <text x="550" y="310" class="pin-label">D8 (PB0) → G</text>
+  <path d="M 654 306 L 776 306" class="wire-seg"/>
+  <circle cx="780" cy="306" r="3" fill="#f97316"/>
+  <text x="790" y="310" class="pin-sm">IN7 ─► [Darlington] ─► OUT7</text>
+  <circle cx="1090" cy="306" r="3" fill="#f97316"/>
+  <path d="M 1094 306 L 1130 306" class="wire-seg"/>
+  <rect x="1130" y="301" width="32" height="10" class="resistor"/>
+  <path d="M 1162 306 L 1441 306 L 1441 892" class="wire-seg"/>
+  <circle cx="1441" cy="892" r="2.8" fill="#f97316"/>
+  <circle cx="650" cy="408" r="3.5" fill="#f97316"/>
+  <text x="550" y="412" class="pin-label">D9 (PB1) → DP</text>
+  <path d="M 654 408 L 804 408" class="wire-seg"/>
+  <rect x="804" y="403" width="26" height="10" class="resistor"/>
+  <text x="806" y="425" class="pin-sm" fill="#fdba74">1kΩ</text>
+  <line x1="830" y1="408" x2="872" y2="408" class="wire-seg"/>
+  <circle cx="886" cy="408" r="14" class="q-npn"/>
+  <line x1="881" y1="401" x2="881" y2="415" stroke="#f97316" stroke-width="2"/>
+  <line x1="872" y1="408" x2="881" y2="408" stroke="#f97316" stroke-width="1.8"/>
+  <line x1="881" y1="404" x2="893" y2="398" stroke="#f97316" stroke-width="1.8"/>
+  <line x1="881" y1="412" x2="893" y2="418" stroke="#f97316" stroke-width="1.8"/>
+  <line x1="893" y1="418" x2="893" y2="430" class="wire-gnd"/>
+  <text x="902" y="430" class="pin-sm">E → GND</text>
+  <path d="M 893 398 L 925 398 L 925 408 L 1130 408" class="wire-seg"/>
+  <rect x="1130" y="403" width="32" height="10" class="resistor"/>
+  <path d="M 1162 408 L 1427 408 L 1427 902" class="wire-seg"/>
+  <circle cx="1427" cy="902" r="2.8" fill="#f97316"/>
+  <text x="1118" y="168" class="pin-sm" fill="#fdba74">8× 220Ω (A–G, DP)</text>
+  <circle cx="368" cy="430" r="3.5" fill="#06b6d4"/>
+  <text x="340" y="420" class="pin-sm">D10 (PB2) A0</text>
+  <circle cx="434" cy="430" r="3.5" fill="#06b6d4"/>
+  <text x="406" y="420" class="pin-sm">D11 (PB3) A1</text>
+  <circle cx="500" cy="430" r="3.5" fill="#06b6d4"/>
+  <text x="472" y="420" class="pin-sm">D12 (PB4) A2</text>
+  <circle cx="566" cy="430" r="3.5" fill="#06b6d4"/>
+  <text x="538" y="420" class="pin-sm">D13 (PB5) SEL</text>
+  <path d="M 368 434 L 368 444" class="wire-addr"/>
+  <line x1="200" y1="444" x2="920" y2="444" class="wire-addr"/>
+  <circle cx="368" cy="444" r="2.5" fill="#06b6d4"/>
+  <line x1="200" y1="444" x2="200" y2="492" class="wire-addr"/>
+  <circle cx="200" cy="492" r="3" fill="#06b6d4"/>
+  <line x1="920" y1="444" x2="920" y2="492" class="wire-addr"/>
+  <circle cx="920" cy="492" r="3" fill="#06b6d4"/>
+  <path d="M 434 434 L 434 454" class="wire-addr"/>
+  <line x1="260" y1="454" x2="980" y2="454" class="wire-addr"/>
+  <circle cx="434" cy="454" r="2.5" fill="#06b6d4"/>
+  <line x1="260" y1="454" x2="260" y2="492" class="wire-addr"/>
+  <circle cx="260" cy="492" r="3" fill="#06b6d4"/>
+  <line x1="980" y1="454" x2="980" y2="492" class="wire-addr"/>
+  <circle cx="980" cy="492" r="3" fill="#06b6d4"/>
+  <path d="M 500 434 L 500 464" class="wire-addr"/>
+  <line x1="320" y1="464" x2="1040" y2="464" class="wire-addr"/>
+  <circle cx="500" cy="464" r="2.5" fill="#06b6d4"/>
+  <line x1="320" y1="464" x2="320" y2="492" class="wire-addr"/>
+  <circle cx="320" cy="492" r="3" fill="#06b6d4"/>
+  <line x1="1040" y1="464" x2="1040" y2="492" class="wire-addr"/>
+  <circle cx="1040" cy="492" r="3" fill="#06b6d4"/>
+  <path d="M 566 434 L 566 474" class="wire-addr"/>
+  <line x1="420" y1="474" x2="1140" y2="474" class="wire-addr"/>
+  <circle cx="566" cy="474" r="2.5" fill="#06b6d4"/>
+  <line x1="420" y1="474" x2="420" y2="492" class="wire-addr"/>
+  <circle cx="420" cy="492" r="3" fill="#06b6d4"/>
+  <line x1="1140" y1="474" x2="1140" y2="492" class="wire-addr"/>
+  <circle cx="1140" cy="492" r="3" fill="#06b6d4"/>
+  <!-- Decoder 1: DIG15..DIG8 -->
+  <rect x="45" y="492" width="728" height="82" class="decoder"/>
+  <text x="190" y="508" class="pin-sm" fill="#67e8f9">A0</text>
+  <text x="250" y="508" class="pin-sm" fill="#67e8f9">A1</text>
+  <text x="310" y="508" class="pin-sm" fill="#67e8f9">A2</text>
+  <text x="398" y="508" class="pin-sm" fill="#fde047">E3 (PB5=1)</text>
+  <text x="505" y="508" class="pin-sm" fill="#94a3b8">E1,E2 → GND</text>
+  <text x="65" y="528" class="box-title">IC1: 3-to-8 Line Decoder (74HC138 #1 → DIG15..DIG8)</text>
+  <text x="65" y="544" class="box-sub">A0–A2 shorted in parallel with IC2 • Enabled when PB5 = HIGH (Digits 8–15)</text>
+  <path d="M 755 492 L 755 88" class="wire-pwr"/>
+  <text x="726" y="510" class="pin-sm" fill="#fca5a5">VCC</text>
+
+  <!-- Decoder 2: DIG7..DIG0 -->
+  <rect x="789" y="492" width="766" height="82" class="decoder"/>
+  <text x="910" y="508" class="pin-sm" fill="#67e8f9">A0</text>
+  <text x="970" y="508" class="pin-sm" fill="#67e8f9">A1</text>
+  <text x="1030" y="508" class="pin-sm" fill="#67e8f9">A2</text>
+  <text x="1116" y="508" class="pin-sm" fill="#fde047">/E1 (PB5=0)</text>
+  <text x="1225" y="508" class="pin-sm" fill="#94a3b8">/E2→GND, E3→+5V</text>
+  <text x="809" y="528" class="box-title">IC2: 3-to-8 Line Decoder (74HC138 #2 → DIG7..DIG0)</text>
+  <text x="809" y="544" class="box-sub">A0–A2 shorted in parallel with IC1 • Enabled when PB5 = LOW (Digits 0–7)</text>
+  <path d="M 1535 492 L 1535 88" class="wire-pwr"/>
+  <text x="1506" y="510" class="pin-sm" fill="#fca5a5">VCC</text>
+  <line x1="45" y1="648" x2="1555" y2="648" class="wire-pwr"/>
+  <rect x="12" y="638" width="36" height="18" class="badge"/>
+  <text x="16" y="651" class="pin-sm" fill="#fca5a5">+5V</text>
+  <path d="M 45 648 L 32 648 L 32 88 L 40 88" class="wire-pwr"/>
+  <line x1="45" y1="832" x2="1555" y2="832" class="wire-seg"/>
+  <text x="16" y="835" class="pin-sm" fill="#fdba74">A</text>
+  <line x1="45" y1="842" x2="1555" y2="842" class="wire-seg"/>
+  <text x="16" y="845" class="pin-sm" fill="#fdba74">B</text>
+  <line x1="45" y1="852" x2="1555" y2="852" class="wire-seg"/>
+  <text x="16" y="855" class="pin-sm" fill="#fdba74">C</text>
+  <line x1="45" y1="862" x2="1555" y2="862" class="wire-seg"/>
+  <text x="16" y="865" class="pin-sm" fill="#fdba74">D</text>
+  <line x1="45" y1="872" x2="1555" y2="872" class="wire-seg"/>
+  <text x="16" y="875" class="pin-sm" fill="#fdba74">E</text>
+  <line x1="45" y1="882" x2="1555" y2="882" class="wire-seg"/>
+  <text x="16" y="885" class="pin-sm" fill="#fdba74">F</text>
+  <line x1="45" y1="892" x2="1555" y2="892" class="wire-seg"/>
+  <text x="16" y="895" class="pin-sm" fill="#fdba74">G</text>
+  <line x1="45" y1="902" x2="1555" y2="902" class="wire-seg"/>
+  <text x="16" y="905" class="pin-sm" fill="#fdba74">DP</text>
+  <text x="78" y="566" class="pin-sm" fill="#67e8f9">Y7</text>
+  <circle cx="86" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="86" y1="577" x2="86" y2="596" class="wire-addr"/>
+  <rect x="80" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="94" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="94" y="620" class="pin-sm" fill="#94a3b8">R15</text>
+  <line x1="86" y1="620" x2="86" y2="688" class="wire-addr"/>
+  <circle cx="86" cy="688" r="17" class="q-pnp"/>
+  <line x1="80" y1="680" x2="80" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="80" y1="688" x2="86" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="80" y1="684" x2="94" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="94" y1="677" x2="94" y2="648" class="wire-pwr"/>
+  <circle cx="94" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="80" y1="692" x2="94" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="106" y="690" class="pin-sm" fill="#fda4af">Q15</text>
+  <text x="106" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 94 699 L 111 699 L 111 936 L 106 936" class="wire-drv"/>
+  <circle cx="106" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="51" y="928" width="70" height="122" class="disp"/>
+    <line x1="75" y1="958" x2="93" y2="958" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="96" y1="961" x2="96" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="96" y1="987" x2="96" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="75" y1="1010" x2="93" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="72" y1="987" x2="72" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="72" y1="961" x2="72" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="75" y1="984" x2="93" y2="984" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="102" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="68" y="1040" class="pin-sm" fill="#fdba74">DIG15</text>
+  <text x="66" y="1064" class="pin-sm" fill="#94a3b8">buf[15]</text>
+  <line x1="58" y1="832" x2="58" y2="928" class="wire-seg"/>
+  <circle cx="58" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="63.5" y1="842" x2="63.5" y2="928" class="wire-seg"/>
+  <circle cx="63.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="69" y1="852" x2="69" y2="928" class="wire-seg"/>
+  <circle cx="69" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="74.5" y1="862" x2="74.5" y2="928" class="wire-seg"/>
+  <circle cx="74.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="80" y1="872" x2="80" y2="928" class="wire-seg"/>
+  <circle cx="80" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="85.5" y1="882" x2="85.5" y2="928" class="wire-seg"/>
+  <circle cx="85.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="91" y1="892" x2="91" y2="928" class="wire-seg"/>
+  <circle cx="91" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="96.5" y1="902" x2="96.5" y2="928" class="wire-seg"/>
+  <circle cx="96.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="170" y="566" class="pin-sm" fill="#67e8f9">Y6</text>
+  <circle cx="178" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="178" y1="577" x2="178" y2="596" class="wire-addr"/>
+  <rect x="172" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="186" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="186" y="620" class="pin-sm" fill="#94a3b8">R14</text>
+  <line x1="178" y1="620" x2="178" y2="688" class="wire-addr"/>
+  <circle cx="178" cy="688" r="17" class="q-pnp"/>
+  <line x1="172" y1="680" x2="172" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="172" y1="688" x2="178" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="172" y1="684" x2="186" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="186" y1="677" x2="186" y2="648" class="wire-pwr"/>
+  <circle cx="186" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="172" y1="692" x2="186" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="198" y="690" class="pin-sm" fill="#fda4af">Q14</text>
+  <text x="198" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 186 699 L 203 699 L 203 936 L 198 936" class="wire-drv"/>
+  <circle cx="198" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="143" y="928" width="70" height="122" class="disp"/>
+    <line x1="167" y1="958" x2="185" y2="958" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="188" y1="961" x2="188" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="188" y1="987" x2="188" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="167" y1="1010" x2="185" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="164" y1="987" x2="164" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="164" y1="961" x2="164" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="167" y1="984" x2="185" y2="984" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="194" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="160" y="1040" class="pin-sm" fill="#fdba74">DIG14</text>
+  <text x="158" y="1064" class="pin-sm" fill="#94a3b8">buf[14]</text>
+  <line x1="150" y1="832" x2="150" y2="928" class="wire-seg"/>
+  <circle cx="150" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="155.5" y1="842" x2="155.5" y2="928" class="wire-seg"/>
+  <circle cx="155.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="161" y1="852" x2="161" y2="928" class="wire-seg"/>
+  <circle cx="161" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="166.5" y1="862" x2="166.5" y2="928" class="wire-seg"/>
+  <circle cx="166.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="172" y1="872" x2="172" y2="928" class="wire-seg"/>
+  <circle cx="172" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="177.5" y1="882" x2="177.5" y2="928" class="wire-seg"/>
+  <circle cx="177.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="183" y1="892" x2="183" y2="928" class="wire-seg"/>
+  <circle cx="183" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="188.5" y1="902" x2="188.5" y2="928" class="wire-seg"/>
+  <circle cx="188.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="262" y="566" class="pin-sm" fill="#67e8f9">Y5</text>
+  <circle cx="270" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="270" y1="577" x2="270" y2="596" class="wire-addr"/>
+  <rect x="264" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="278" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="278" y="620" class="pin-sm" fill="#94a3b8">R13</text>
+  <line x1="270" y1="620" x2="270" y2="688" class="wire-addr"/>
+  <circle cx="270" cy="688" r="17" class="q-pnp"/>
+  <line x1="264" y1="680" x2="264" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="264" y1="688" x2="270" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="264" y1="684" x2="278" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="278" y1="677" x2="278" y2="648" class="wire-pwr"/>
+  <circle cx="278" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="264" y1="692" x2="278" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="290" y="690" class="pin-sm" fill="#fda4af">Q13</text>
+  <text x="290" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 278 699 L 295 699 L 295 936 L 290 936" class="wire-drv"/>
+  <circle cx="290" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="235" y="928" width="70" height="122" class="disp"/>
+    <line x1="259" y1="958" x2="277" y2="958" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="280" y1="961" x2="280" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="280" y1="987" x2="280" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="259" y1="1010" x2="277" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="256" y1="987" x2="256" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="256" y1="961" x2="256" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="259" y1="984" x2="277" y2="984" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="286" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="252" y="1040" class="pin-sm" fill="#fdba74">DIG13</text>
+  <text x="250" y="1064" class="pin-sm" fill="#94a3b8">buf[13]</text>
+  <line x1="242" y1="832" x2="242" y2="928" class="wire-seg"/>
+  <circle cx="242" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="247.5" y1="842" x2="247.5" y2="928" class="wire-seg"/>
+  <circle cx="247.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="253" y1="852" x2="253" y2="928" class="wire-seg"/>
+  <circle cx="253" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="258.5" y1="862" x2="258.5" y2="928" class="wire-seg"/>
+  <circle cx="258.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="264" y1="872" x2="264" y2="928" class="wire-seg"/>
+  <circle cx="264" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="269.5" y1="882" x2="269.5" y2="928" class="wire-seg"/>
+  <circle cx="269.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="275" y1="892" x2="275" y2="928" class="wire-seg"/>
+  <circle cx="275" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="280.5" y1="902" x2="280.5" y2="928" class="wire-seg"/>
+  <circle cx="280.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="354" y="566" class="pin-sm" fill="#67e8f9">Y4</text>
+  <circle cx="362" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="362" y1="577" x2="362" y2="596" class="wire-addr"/>
+  <rect x="356" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="370" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="370" y="620" class="pin-sm" fill="#94a3b8">R12</text>
+  <line x1="362" y1="620" x2="362" y2="688" class="wire-addr"/>
+  <circle cx="362" cy="688" r="17" class="q-pnp"/>
+  <line x1="356" y1="680" x2="356" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="356" y1="688" x2="362" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="356" y1="684" x2="370" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="370" y1="677" x2="370" y2="648" class="wire-pwr"/>
+  <circle cx="370" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="356" y1="692" x2="370" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="382" y="690" class="pin-sm" fill="#fda4af">Q12</text>
+  <text x="382" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 370 699 L 387 699 L 387 936 L 382 936" class="wire-drv"/>
+  <circle cx="382" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="327" y="928" width="70" height="122" class="disp"/>
+    <line x1="351" y1="958" x2="369" y2="958" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="372" y1="961" x2="372" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="372" y1="987" x2="372" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="351" y1="1010" x2="369" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="348" y1="987" x2="348" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="348" y1="961" x2="348" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="351" y1="984" x2="369" y2="984" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="378" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="344" y="1040" class="pin-sm" fill="#fdba74">DIG12</text>
+  <text x="342" y="1064" class="pin-sm" fill="#94a3b8">buf[12]</text>
+  <line x1="334" y1="832" x2="334" y2="928" class="wire-seg"/>
+  <circle cx="334" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="339.5" y1="842" x2="339.5" y2="928" class="wire-seg"/>
+  <circle cx="339.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="345" y1="852" x2="345" y2="928" class="wire-seg"/>
+  <circle cx="345" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="350.5" y1="862" x2="350.5" y2="928" class="wire-seg"/>
+  <circle cx="350.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="356" y1="872" x2="356" y2="928" class="wire-seg"/>
+  <circle cx="356" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="361.5" y1="882" x2="361.5" y2="928" class="wire-seg"/>
+  <circle cx="361.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="367" y1="892" x2="367" y2="928" class="wire-seg"/>
+  <circle cx="367" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="372.5" y1="902" x2="372.5" y2="928" class="wire-seg"/>
+  <circle cx="372.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="446" y="566" class="pin-sm" fill="#67e8f9">Y3</text>
+  <circle cx="454" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="454" y1="577" x2="454" y2="596" class="wire-addr"/>
+  <rect x="448" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="462" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="462" y="620" class="pin-sm" fill="#94a3b8">R11</text>
+  <line x1="454" y1="620" x2="454" y2="688" class="wire-addr"/>
+  <circle cx="454" cy="688" r="17" class="q-pnp"/>
+  <line x1="448" y1="680" x2="448" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="448" y1="688" x2="454" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="448" y1="684" x2="462" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="462" y1="677" x2="462" y2="648" class="wire-pwr"/>
+  <circle cx="462" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="448" y1="692" x2="462" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="474" y="690" class="pin-sm" fill="#fda4af">Q11</text>
+  <text x="474" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 462 699 L 479 699 L 479 936 L 474 936" class="wire-drv"/>
+  <circle cx="474" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="419" y="928" width="70" height="122" class="disp"/>
+    <line x1="443" y1="958" x2="461" y2="958" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="464" y1="961" x2="464" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="464" y1="987" x2="464" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="443" y1="1010" x2="461" y2="1010" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="440" y1="987" x2="440" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="440" y1="961" x2="440" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="443" y1="984" x2="461" y2="984" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="470" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="436" y="1040" class="pin-sm" fill="#fdba74">DIG11</text>
+  <text x="434" y="1064" class="pin-sm" fill="#94a3b8">buf[11]</text>
+  <line x1="426" y1="832" x2="426" y2="928" class="wire-seg"/>
+  <circle cx="426" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="431.5" y1="842" x2="431.5" y2="928" class="wire-seg"/>
+  <circle cx="431.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="437" y1="852" x2="437" y2="928" class="wire-seg"/>
+  <circle cx="437" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="442.5" y1="862" x2="442.5" y2="928" class="wire-seg"/>
+  <circle cx="442.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="448" y1="872" x2="448" y2="928" class="wire-seg"/>
+  <circle cx="448" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="453.5" y1="882" x2="453.5" y2="928" class="wire-seg"/>
+  <circle cx="453.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="459" y1="892" x2="459" y2="928" class="wire-seg"/>
+  <circle cx="459" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="464.5" y1="902" x2="464.5" y2="928" class="wire-seg"/>
+  <circle cx="464.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="538" y="566" class="pin-sm" fill="#67e8f9">Y2</text>
+  <circle cx="546" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="546" y1="577" x2="546" y2="596" class="wire-addr"/>
+  <rect x="540" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="554" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="554" y="620" class="pin-sm" fill="#94a3b8">R10</text>
+  <line x1="546" y1="620" x2="546" y2="688" class="wire-addr"/>
+  <circle cx="546" cy="688" r="17" class="q-pnp"/>
+  <line x1="540" y1="680" x2="540" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="540" y1="688" x2="546" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="540" y1="684" x2="554" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="554" y1="677" x2="554" y2="648" class="wire-pwr"/>
+  <circle cx="554" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="540" y1="692" x2="554" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="566" y="690" class="pin-sm" fill="#fda4af">Q10</text>
+  <text x="566" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 554 699 L 571 699 L 571 936 L 566 936" class="wire-drv"/>
+  <circle cx="566" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="511" y="928" width="70" height="122" class="disp"/>
+    <line x1="535" y1="958" x2="553" y2="958" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="556" y1="961" x2="556" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="556" y1="987" x2="556" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="535" y1="1010" x2="553" y2="1010" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="532" y1="987" x2="532" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="532" y1="961" x2="532" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="535" y1="984" x2="553" y2="984" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="562" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="528" y="1040" class="pin-sm" fill="#fdba74">DIG10</text>
+  <text x="526" y="1064" class="pin-sm" fill="#94a3b8">buf[10]</text>
+  <line x1="518" y1="832" x2="518" y2="928" class="wire-seg"/>
+  <circle cx="518" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="523.5" y1="842" x2="523.5" y2="928" class="wire-seg"/>
+  <circle cx="523.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="529" y1="852" x2="529" y2="928" class="wire-seg"/>
+  <circle cx="529" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="534.5" y1="862" x2="534.5" y2="928" class="wire-seg"/>
+  <circle cx="534.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="540" y1="872" x2="540" y2="928" class="wire-seg"/>
+  <circle cx="540" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="545.5" y1="882" x2="545.5" y2="928" class="wire-seg"/>
+  <circle cx="545.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="551" y1="892" x2="551" y2="928" class="wire-seg"/>
+  <circle cx="551" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="556.5" y1="902" x2="556.5" y2="928" class="wire-seg"/>
+  <circle cx="556.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="630" y="566" class="pin-sm" fill="#67e8f9">Y1</text>
+  <circle cx="638" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="638" y1="577" x2="638" y2="596" class="wire-addr"/>
+  <rect x="632" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="646" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="646" y="620" class="pin-sm" fill="#94a3b8">R9</text>
+  <line x1="638" y1="620" x2="638" y2="688" class="wire-addr"/>
+  <circle cx="638" cy="688" r="17" class="q-pnp"/>
+  <line x1="632" y1="680" x2="632" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="632" y1="688" x2="638" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="632" y1="684" x2="646" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="646" y1="677" x2="646" y2="648" class="wire-pwr"/>
+  <circle cx="646" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="632" y1="692" x2="646" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="658" y="690" class="pin-sm" fill="#fda4af">Q9</text>
+  <text x="658" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 646 699 L 663 699 L 663 936 L 658 936" class="wire-drv"/>
+  <circle cx="658" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="603" y="928" width="70" height="122" class="disp"/>
+    <line x1="627" y1="958" x2="645" y2="958" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="648" y1="961" x2="648" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="648" y1="987" x2="648" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="627" y1="1010" x2="645" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="624" y1="987" x2="624" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="624" y1="961" x2="624" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="627" y1="984" x2="645" y2="984" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="654" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="620" y="1040" class="pin-sm" fill="#fdba74">DIG9</text>
+  <text x="618" y="1064" class="pin-sm" fill="#94a3b8">buf[9]</text>
+  <line x1="610" y1="832" x2="610" y2="928" class="wire-seg"/>
+  <circle cx="610" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="615.5" y1="842" x2="615.5" y2="928" class="wire-seg"/>
+  <circle cx="615.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="621" y1="852" x2="621" y2="928" class="wire-seg"/>
+  <circle cx="621" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="626.5" y1="862" x2="626.5" y2="928" class="wire-seg"/>
+  <circle cx="626.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="632" y1="872" x2="632" y2="928" class="wire-seg"/>
+  <circle cx="632" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="637.5" y1="882" x2="637.5" y2="928" class="wire-seg"/>
+  <circle cx="637.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="643" y1="892" x2="643" y2="928" class="wire-seg"/>
+  <circle cx="643" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="648.5" y1="902" x2="648.5" y2="928" class="wire-seg"/>
+  <circle cx="648.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="722" y="566" class="pin-sm" fill="#67e8f9">Y0</text>
+  <circle cx="730" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="730" y1="577" x2="730" y2="596" class="wire-addr"/>
+  <rect x="724" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="738" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="738" y="620" class="pin-sm" fill="#94a3b8">R8</text>
+  <line x1="730" y1="620" x2="730" y2="688" class="wire-addr"/>
+  <circle cx="730" cy="688" r="17" class="q-pnp"/>
+  <line x1="724" y1="680" x2="724" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="724" y1="688" x2="730" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="724" y1="684" x2="738" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="738" y1="677" x2="738" y2="648" class="wire-pwr"/>
+  <circle cx="738" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="724" y1="692" x2="738" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="750" y="690" class="pin-sm" fill="#fda4af">Q8</text>
+  <text x="750" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 738 699 L 755 699 L 755 936 L 750 936" class="wire-drv"/>
+  <circle cx="750" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="695" y="928" width="70" height="122" class="disp"/>
+    <line x1="719" y1="958" x2="737" y2="958" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="740" y1="961" x2="740" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="740" y1="987" x2="740" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="719" y1="1010" x2="737" y2="1010" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="716" y1="987" x2="716" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="716" y1="961" x2="716" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="719" y1="984" x2="737" y2="984" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="746" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="712" y="1040" class="pin-sm" fill="#fdba74">DIG8</text>
+  <text x="710" y="1064" class="pin-sm" fill="#94a3b8">buf[8]</text>
+  <line x1="702" y1="832" x2="702" y2="928" class="wire-seg"/>
+  <circle cx="702" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="707.5" y1="842" x2="707.5" y2="928" class="wire-seg"/>
+  <circle cx="707.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="713" y1="852" x2="713" y2="928" class="wire-seg"/>
+  <circle cx="713" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="718.5" y1="862" x2="718.5" y2="928" class="wire-seg"/>
+  <circle cx="718.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="724" y1="872" x2="724" y2="928" class="wire-seg"/>
+  <circle cx="724" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="729.5" y1="882" x2="729.5" y2="928" class="wire-seg"/>
+  <circle cx="729.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="735" y1="892" x2="735" y2="928" class="wire-seg"/>
+  <circle cx="735" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="740.5" y1="902" x2="740.5" y2="928" class="wire-seg"/>
+  <circle cx="740.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="814" y="566" class="pin-sm" fill="#67e8f9">Y7</text>
+  <circle cx="822" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="822" y1="577" x2="822" y2="596" class="wire-addr"/>
+  <rect x="816" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="830" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="830" y="620" class="pin-sm" fill="#94a3b8">R7</text>
+  <line x1="822" y1="620" x2="822" y2="688" class="wire-addr"/>
+  <circle cx="822" cy="688" r="17" class="q-pnp"/>
+  <line x1="816" y1="680" x2="816" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="816" y1="688" x2="822" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="816" y1="684" x2="830" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="830" y1="677" x2="830" y2="648" class="wire-pwr"/>
+  <circle cx="830" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="816" y1="692" x2="830" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="842" y="690" class="pin-sm" fill="#fda4af">Q7</text>
+  <text x="842" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 830 699 L 847 699 L 847 936 L 842 936" class="wire-drv"/>
+  <circle cx="842" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="787" y="928" width="70" height="122" class="disp"/>
+    <line x1="811" y1="958" x2="829" y2="958" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="832" y1="961" x2="832" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="832" y1="987" x2="832" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="811" y1="1010" x2="829" y2="1010" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="808" y1="987" x2="808" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="808" y1="961" x2="808" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="811" y1="984" x2="829" y2="984" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="838" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="804" y="1040" class="pin-sm" fill="#fdba74">DIG7</text>
+  <text x="802" y="1064" class="pin-sm" fill="#94a3b8">buf[7]</text>
+  <line x1="794" y1="832" x2="794" y2="928" class="wire-seg"/>
+  <circle cx="794" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="799.5" y1="842" x2="799.5" y2="928" class="wire-seg"/>
+  <circle cx="799.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="805" y1="852" x2="805" y2="928" class="wire-seg"/>
+  <circle cx="805" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="810.5" y1="862" x2="810.5" y2="928" class="wire-seg"/>
+  <circle cx="810.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="816" y1="872" x2="816" y2="928" class="wire-seg"/>
+  <circle cx="816" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="821.5" y1="882" x2="821.5" y2="928" class="wire-seg"/>
+  <circle cx="821.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="827" y1="892" x2="827" y2="928" class="wire-seg"/>
+  <circle cx="827" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="832.5" y1="902" x2="832.5" y2="928" class="wire-seg"/>
+  <circle cx="832.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="906" y="566" class="pin-sm" fill="#67e8f9">Y6</text>
+  <circle cx="914" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="914" y1="577" x2="914" y2="596" class="wire-addr"/>
+  <rect x="908" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="922" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="922" y="620" class="pin-sm" fill="#94a3b8">R6</text>
+  <line x1="914" y1="620" x2="914" y2="688" class="wire-addr"/>
+  <circle cx="914" cy="688" r="17" class="q-pnp"/>
+  <line x1="908" y1="680" x2="908" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="908" y1="688" x2="914" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="908" y1="684" x2="922" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="922" y1="677" x2="922" y2="648" class="wire-pwr"/>
+  <circle cx="922" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="908" y1="692" x2="922" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="934" y="690" class="pin-sm" fill="#fda4af">Q6</text>
+  <text x="934" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 922 699 L 939 699 L 939 936 L 934 936" class="wire-drv"/>
+  <circle cx="934" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="879" y="928" width="70" height="122" class="disp"/>
+    <line x1="903" y1="958" x2="921" y2="958" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="924" y1="961" x2="924" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="924" y1="987" x2="924" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="903" y1="1010" x2="921" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="900" y1="987" x2="900" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="900" y1="961" x2="900" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="903" y1="984" x2="921" y2="984" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="930" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="896" y="1040" class="pin-sm" fill="#fdba74">DIG6</text>
+  <text x="894" y="1064" class="pin-sm" fill="#94a3b8">buf[6]</text>
+  <line x1="886" y1="832" x2="886" y2="928" class="wire-seg"/>
+  <circle cx="886" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="891.5" y1="842" x2="891.5" y2="928" class="wire-seg"/>
+  <circle cx="891.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="897" y1="852" x2="897" y2="928" class="wire-seg"/>
+  <circle cx="897" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="902.5" y1="862" x2="902.5" y2="928" class="wire-seg"/>
+  <circle cx="902.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="908" y1="872" x2="908" y2="928" class="wire-seg"/>
+  <circle cx="908" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="913.5" y1="882" x2="913.5" y2="928" class="wire-seg"/>
+  <circle cx="913.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="919" y1="892" x2="919" y2="928" class="wire-seg"/>
+  <circle cx="919" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="924.5" y1="902" x2="924.5" y2="928" class="wire-seg"/>
+  <circle cx="924.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="998" y="566" class="pin-sm" fill="#67e8f9">Y5</text>
+  <circle cx="1006" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="1006" y1="577" x2="1006" y2="596" class="wire-addr"/>
+  <rect x="1000" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="1014" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="1014" y="620" class="pin-sm" fill="#94a3b8">R5</text>
+  <line x1="1006" y1="620" x2="1006" y2="688" class="wire-addr"/>
+  <circle cx="1006" cy="688" r="17" class="q-pnp"/>
+  <line x1="1000" y1="680" x2="1000" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="1000" y1="688" x2="1006" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="1000" y1="684" x2="1014" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="1014" y1="677" x2="1014" y2="648" class="wire-pwr"/>
+  <circle cx="1014" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="1000" y1="692" x2="1014" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="1026" y="690" class="pin-sm" fill="#fda4af">Q5</text>
+  <text x="1026" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 1014 699 L 1031 699 L 1031 936 L 1026 936" class="wire-drv"/>
+  <circle cx="1026" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="971" y="928" width="70" height="122" class="disp"/>
+    <line x1="995" y1="958" x2="1013" y2="958" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1016" y1="961" x2="1016" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1016" y1="987" x2="1016" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="995" y1="1010" x2="1013" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="992" y1="987" x2="992" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="992" y1="961" x2="992" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="995" y1="984" x2="1013" y2="984" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="1022" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="988" y="1040" class="pin-sm" fill="#fdba74">DIG5</text>
+  <text x="986" y="1064" class="pin-sm" fill="#94a3b8">buf[5]</text>
+  <line x1="978" y1="832" x2="978" y2="928" class="wire-seg"/>
+  <circle cx="978" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="983.5" y1="842" x2="983.5" y2="928" class="wire-seg"/>
+  <circle cx="983.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="989" y1="852" x2="989" y2="928" class="wire-seg"/>
+  <circle cx="989" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="994.5" y1="862" x2="994.5" y2="928" class="wire-seg"/>
+  <circle cx="994.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="1000" y1="872" x2="1000" y2="928" class="wire-seg"/>
+  <circle cx="1000" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="1005.5" y1="882" x2="1005.5" y2="928" class="wire-seg"/>
+  <circle cx="1005.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="1011" y1="892" x2="1011" y2="928" class="wire-seg"/>
+  <circle cx="1011" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="1016.5" y1="902" x2="1016.5" y2="928" class="wire-seg"/>
+  <circle cx="1016.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="1090" y="566" class="pin-sm" fill="#67e8f9">Y4</text>
+  <circle cx="1098" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="1098" y1="577" x2="1098" y2="596" class="wire-addr"/>
+  <rect x="1092" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="1106" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="1106" y="620" class="pin-sm" fill="#94a3b8">R4</text>
+  <line x1="1098" y1="620" x2="1098" y2="688" class="wire-addr"/>
+  <circle cx="1098" cy="688" r="17" class="q-pnp"/>
+  <line x1="1092" y1="680" x2="1092" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="1092" y1="688" x2="1098" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="1092" y1="684" x2="1106" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="1106" y1="677" x2="1106" y2="648" class="wire-pwr"/>
+  <circle cx="1106" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="1092" y1="692" x2="1106" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="1118" y="690" class="pin-sm" fill="#fda4af">Q4</text>
+  <text x="1118" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 1106 699 L 1123 699 L 1123 936 L 1118 936" class="wire-drv"/>
+  <circle cx="1118" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="1063" y="928" width="70" height="122" class="disp"/>
+    <line x1="1087" y1="958" x2="1105" y2="958" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1108" y1="961" x2="1108" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1108" y1="987" x2="1108" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1087" y1="1010" x2="1105" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1084" y1="987" x2="1084" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1084" y1="961" x2="1084" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1087" y1="984" x2="1105" y2="984" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="1114" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="1080" y="1040" class="pin-sm" fill="#fdba74">DIG4</text>
+  <text x="1078" y="1064" class="pin-sm" fill="#94a3b8">buf[4]</text>
+  <line x1="1070" y1="832" x2="1070" y2="928" class="wire-seg"/>
+  <circle cx="1070" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="1075.5" y1="842" x2="1075.5" y2="928" class="wire-seg"/>
+  <circle cx="1075.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="1081" y1="852" x2="1081" y2="928" class="wire-seg"/>
+  <circle cx="1081" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="1086.5" y1="862" x2="1086.5" y2="928" class="wire-seg"/>
+  <circle cx="1086.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="1092" y1="872" x2="1092" y2="928" class="wire-seg"/>
+  <circle cx="1092" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="1097.5" y1="882" x2="1097.5" y2="928" class="wire-seg"/>
+  <circle cx="1097.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="1103" y1="892" x2="1103" y2="928" class="wire-seg"/>
+  <circle cx="1103" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="1108.5" y1="902" x2="1108.5" y2="928" class="wire-seg"/>
+  <circle cx="1108.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="1182" y="566" class="pin-sm" fill="#67e8f9">Y3</text>
+  <circle cx="1190" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="1190" y1="577" x2="1190" y2="596" class="wire-addr"/>
+  <rect x="1184" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="1198" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="1198" y="620" class="pin-sm" fill="#94a3b8">R3</text>
+  <line x1="1190" y1="620" x2="1190" y2="688" class="wire-addr"/>
+  <circle cx="1190" cy="688" r="17" class="q-pnp"/>
+  <line x1="1184" y1="680" x2="1184" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="1184" y1="688" x2="1190" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="1184" y1="684" x2="1198" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="1198" y1="677" x2="1198" y2="648" class="wire-pwr"/>
+  <circle cx="1198" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="1184" y1="692" x2="1198" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="1210" y="690" class="pin-sm" fill="#fda4af">Q3</text>
+  <text x="1210" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 1198 699 L 1215 699 L 1215 936 L 1210 936" class="wire-drv"/>
+  <circle cx="1210" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="1155" y="928" width="70" height="122" class="disp"/>
+    <line x1="1179" y1="958" x2="1197" y2="958" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1200" y1="961" x2="1200" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1200" y1="987" x2="1200" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1179" y1="1010" x2="1197" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1176" y1="987" x2="1176" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1176" y1="961" x2="1176" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1179" y1="984" x2="1197" y2="984" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="1206" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="1172" y="1040" class="pin-sm" fill="#fdba74">DIG3</text>
+  <text x="1170" y="1064" class="pin-sm" fill="#94a3b8">buf[3]</text>
+  <line x1="1162" y1="832" x2="1162" y2="928" class="wire-seg"/>
+  <circle cx="1162" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="1167.5" y1="842" x2="1167.5" y2="928" class="wire-seg"/>
+  <circle cx="1167.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="1173" y1="852" x2="1173" y2="928" class="wire-seg"/>
+  <circle cx="1173" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="1178.5" y1="862" x2="1178.5" y2="928" class="wire-seg"/>
+  <circle cx="1178.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="1184" y1="872" x2="1184" y2="928" class="wire-seg"/>
+  <circle cx="1184" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="1189.5" y1="882" x2="1189.5" y2="928" class="wire-seg"/>
+  <circle cx="1189.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="1195" y1="892" x2="1195" y2="928" class="wire-seg"/>
+  <circle cx="1195" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="1200.5" y1="902" x2="1200.5" y2="928" class="wire-seg"/>
+  <circle cx="1200.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="1274" y="566" class="pin-sm" fill="#67e8f9">Y2</text>
+  <circle cx="1282" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="1282" y1="577" x2="1282" y2="596" class="wire-addr"/>
+  <rect x="1276" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="1290" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="1290" y="620" class="pin-sm" fill="#94a3b8">R2</text>
+  <line x1="1282" y1="620" x2="1282" y2="688" class="wire-addr"/>
+  <circle cx="1282" cy="688" r="17" class="q-pnp"/>
+  <line x1="1276" y1="680" x2="1276" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="1276" y1="688" x2="1282" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="1276" y1="684" x2="1290" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="1290" y1="677" x2="1290" y2="648" class="wire-pwr"/>
+  <circle cx="1290" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="1276" y1="692" x2="1290" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="1302" y="690" class="pin-sm" fill="#fda4af">Q2</text>
+  <text x="1302" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 1290 699 L 1307 699 L 1307 936 L 1302 936" class="wire-drv"/>
+  <circle cx="1302" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="1247" y="928" width="70" height="122" class="disp"/>
+    <line x1="1271" y1="958" x2="1289" y2="958" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1292" y1="961" x2="1292" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1292" y1="987" x2="1292" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1271" y1="1010" x2="1289" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1268" y1="987" x2="1268" y2="1007" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1268" y1="961" x2="1268" y2="981" stroke="#fb923c" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1271" y1="984" x2="1289" y2="984" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="1298" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="1264" y="1040" class="pin-sm" fill="#fdba74">DIG2</text>
+  <text x="1262" y="1064" class="pin-sm" fill="#94a3b8">buf[2]</text>
+  <line x1="1254" y1="832" x2="1254" y2="928" class="wire-seg"/>
+  <circle cx="1254" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="1259.5" y1="842" x2="1259.5" y2="928" class="wire-seg"/>
+  <circle cx="1259.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="1265" y1="852" x2="1265" y2="928" class="wire-seg"/>
+  <circle cx="1265" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="1270.5" y1="862" x2="1270.5" y2="928" class="wire-seg"/>
+  <circle cx="1270.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="1276" y1="872" x2="1276" y2="928" class="wire-seg"/>
+  <circle cx="1276" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="1281.5" y1="882" x2="1281.5" y2="928" class="wire-seg"/>
+  <circle cx="1281.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="1287" y1="892" x2="1287" y2="928" class="wire-seg"/>
+  <circle cx="1287" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="1292.5" y1="902" x2="1292.5" y2="928" class="wire-seg"/>
+  <circle cx="1292.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="1366" y="566" class="pin-sm" fill="#67e8f9">Y1</text>
+  <circle cx="1374" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="1374" y1="577" x2="1374" y2="596" class="wire-addr"/>
+  <rect x="1368" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="1382" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="1382" y="620" class="pin-sm" fill="#94a3b8">R1</text>
+  <line x1="1374" y1="620" x2="1374" y2="688" class="wire-addr"/>
+  <circle cx="1374" cy="688" r="17" class="q-pnp"/>
+  <line x1="1368" y1="680" x2="1368" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="1368" y1="688" x2="1374" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="1368" y1="684" x2="1382" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="1382" y1="677" x2="1382" y2="648" class="wire-pwr"/>
+  <circle cx="1382" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="1368" y1="692" x2="1382" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="1394" y="690" class="pin-sm" fill="#fda4af">Q1</text>
+  <text x="1394" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 1382 699 L 1399 699 L 1399 936 L 1394 936" class="wire-drv"/>
+  <circle cx="1394" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="1339" y="928" width="70" height="122" class="disp"/>
+    <line x1="1363" y1="958" x2="1381" y2="958" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1384" y1="961" x2="1384" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1384" y1="987" x2="1384" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1363" y1="1010" x2="1381" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1360" y1="987" x2="1360" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1360" y1="961" x2="1360" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1363" y1="984" x2="1381" y2="984" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="1390" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="1356" y="1040" class="pin-sm" fill="#fdba74">DIG1</text>
+  <text x="1354" y="1064" class="pin-sm" fill="#94a3b8">buf[1]</text>
+  <line x1="1346" y1="832" x2="1346" y2="928" class="wire-seg"/>
+  <circle cx="1346" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="1351.5" y1="842" x2="1351.5" y2="928" class="wire-seg"/>
+  <circle cx="1351.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="1357" y1="852" x2="1357" y2="928" class="wire-seg"/>
+  <circle cx="1357" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="1362.5" y1="862" x2="1362.5" y2="928" class="wire-seg"/>
+  <circle cx="1362.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="1368" y1="872" x2="1368" y2="928" class="wire-seg"/>
+  <circle cx="1368" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="1373.5" y1="882" x2="1373.5" y2="928" class="wire-seg"/>
+  <circle cx="1373.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="1379" y1="892" x2="1379" y2="928" class="wire-seg"/>
+  <circle cx="1379" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="1384.5" y1="902" x2="1384.5" y2="928" class="wire-seg"/>
+  <circle cx="1384.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="1458" y="566" class="pin-sm" fill="#67e8f9">Y0</text>
+  <circle cx="1466" cy="574" r="3" fill="#06b6d4"/>
+  <line x1="1466" y1="577" x2="1466" y2="596" class="wire-addr"/>
+  <rect x="1460" y="596" width="12" height="24" class="resistor-b"/>
+  <text x="1474" y="608" class="pin-sm" fill="#67e8f9">1kΩ</text>
+  <text x="1474" y="620" class="pin-sm" fill="#94a3b8">R0</text>
+  <line x1="1466" y1="620" x2="1466" y2="688" class="wire-addr"/>
+  <circle cx="1466" cy="688" r="17" class="q-pnp"/>
+  <line x1="1460" y1="680" x2="1460" y2="696" stroke="#f43f5e" stroke-width="2.2"/>
+  <line x1="1460" y1="688" x2="1466" y2="688" stroke="#06b6d4" stroke-width="1.8"/>
+  <line x1="1460" y1="684" x2="1474" y2="677" stroke="#f43f5e" stroke-width="1.8"/>
+  <line x1="1474" y1="677" x2="1474" y2="648" class="wire-pwr"/>
+  <circle cx="1474" cy="648" r="2.5" fill="#ef4444"/>
+  <line x1="1460" y1="692" x2="1474" y2="699" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="1486" y="690" class="pin-sm" fill="#fda4af">Q0</text>
+  <text x="1486" y="701" class="pin-sm" fill="#94a3b8">BC557</text>
+  <path d="M 1474 699 L 1491 699 L 1491 936 L 1486 936" class="wire-drv"/>
+  <circle cx="1486" cy="936" r="2.8" fill="#f43f5e"/>
+  <rect x="1431" y="928" width="70" height="122" class="disp"/>
+    <line x1="1455" y1="958" x2="1473" y2="958" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1476" y1="961" x2="1476" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1476" y1="987" x2="1476" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1455" y1="1010" x2="1473" y2="1010" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1452" y1="987" x2="1452" y2="1007" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1452" y1="961" x2="1452" y2="981" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="1455" y1="984" x2="1473" y2="984" stroke="#271a14" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="1482" cy="1010" r="2.2" fill="#271a14"/>
+  <text x="1448" y="1040" class="pin-sm" fill="#fdba74">DIG0</text>
+  <text x="1446" y="1064" class="pin-sm" fill="#94a3b8">buf[0]</text>
+  <line x1="1438" y1="832" x2="1438" y2="928" class="wire-seg"/>
+  <circle cx="1438" cy="832" r="1.8" fill="#f97316"/>
+  <line x1="1443.5" y1="842" x2="1443.5" y2="928" class="wire-seg"/>
+  <circle cx="1443.5" cy="842" r="1.8" fill="#f97316"/>
+  <line x1="1449" y1="852" x2="1449" y2="928" class="wire-seg"/>
+  <circle cx="1449" cy="852" r="1.8" fill="#f97316"/>
+  <line x1="1454.5" y1="862" x2="1454.5" y2="928" class="wire-seg"/>
+  <circle cx="1454.5" cy="862" r="1.8" fill="#f97316"/>
+  <line x1="1460" y1="872" x2="1460" y2="928" class="wire-seg"/>
+  <circle cx="1460" cy="872" r="1.8" fill="#f97316"/>
+  <line x1="1465.5" y1="882" x2="1465.5" y2="928" class="wire-seg"/>
+  <circle cx="1465.5" cy="882" r="1.8" fill="#f97316"/>
+  <line x1="1471" y1="892" x2="1471" y2="928" class="wire-seg"/>
+  <circle cx="1471" cy="892" r="1.8" fill="#f97316"/>
+  <line x1="1476.5" y1="902" x2="1476.5" y2="928" class="wire-seg"/>
+  <circle cx="1476.5" cy="902" r="1.8" fill="#f97316"/>
+  <text x="40" y="1110" class="box-sub">Notes: Common-Anode 16-digit array. High-side: 2× 74HC138 decoders share A0–A2 (PB2–PB4) with PB5 selecting IC1 (E3, DIG8–15) vs IC2 (/E1, DIG0–7) → 16× 1 kΩ → 16× BC557 PNP (+5V).</text>
+  <text x="40" y="1128" class="box-sub">Low-side: ULN2003 sinks A–G and BC547 NPN sinks DP to GND via 8× 220 Ω resistors. All 8 bus lines (A–G, DP) tap into every digit. Preview: " 11-53-25  AMM  ".</text>
+
+  <line x1="40" y1="1156" x2="70" y2="1156" class="wire-seg"/>
+  <text x="78" y="1160" class="legend-text">Segment Sink Bus (220Ω → ULN2003 / BC547)</text>
+
+  <line x1="360" y1="1156" x2="390" y2="1156" class="wire-addr"/>
+  <text x="398" y="1160" class="legend-text">3-to-8 Decoders &amp; 1kΩ Base</text>
+
+  <line x1="590" y1="1156" x2="620" y2="1156" class="wire-drv"/>
+  <text x="628" y="1160" class="legend-text">BC557 High-Side CA (+5V)</text>
+
+  <line x1="820" y1="1156" x2="850" y2="1156" class="wire-i2c"/>
+  <text x="858" y="1160" class="legend-text">I2C (A4/A5)</text>
+
+  <line x1="960" y1="1156" x2="990" y2="1156" class="wire-adc"/>
+  <text x="998" y="1160" class="legend-text">Proximity (A7)</text>
+
+  <line x1="1125" y1="1156" x2="1155" y2="1156" class="wire-uart"/>
+  <text x="1163" y="1160" class="legend-text">UART (D0/D1)</text>
+
+  <line x1="1275" y1="1156" x2="1305" y2="1156" class="wire-pwr"/>
+  <text x="1313" y="1160" class="legend-text">+5V / GND</text>
+</svg>

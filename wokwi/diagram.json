@@ -1,0 +1,1512 @@
+{
+    "author":  "Arduino-16-segment-clock",
+    "version":  1,
+    "editor":  "wokwi",
+    "dependencies":  {
+
+                     },
+    "parts":  [
+                  {
+                      "left":  220,
+                      "attrs":  {
+
+                                },
+                      "top":  260,
+                      "id":  "nano",
+                      "type":  "wokwi-arduino-nano"
+                  },
+                  {
+                      "left":  -40,
+                      "attrs":  {
+
+                                },
+                      "top":  260,
+                      "id":  "rtc",
+                      "type":  "wokwi-ds1307"
+                  },
+                  {
+                      "left":  -20,
+                      "attrs":  {
+                                    "value":  "0.85"
+                                },
+                      "top":  390,
+                      "id":  "prox",
+                      "type":  "wokwi-potentiometer"
+                  },
+                  {
+                      "left":  520,
+                      "attrs":  {
+
+                                },
+                      "top":  260,
+                      "id":  "drv",
+                      "type":  "chip-clock_driver"
+                  },
+                  {
+                      "left":  -160,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig15",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  -85,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig14",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  -10,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig13",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  65,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig12",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  140,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig11",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  215,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig10",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  290,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig9",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  365,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig8",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  440,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig7",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  515,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig6",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  590,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig5",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  665,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig4",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  740,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig3",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  815,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig2",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  890,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig1",
+                      "type":  "wokwi-7segment"
+                  },
+                  {
+                      "left":  965,
+                      "attrs":  {
+                                    "color":  "orange",
+                                    "common":  "anode"
+                                },
+                      "top":  40,
+                      "id":  "dig0",
+                      "type":  "wokwi-7segment"
+                  }
+              ],
+    "connections":  [
+                        [
+                            "rtc:VCC",
+                            "nano:5V",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "rtc:GND",
+                            "nano:GND.1",
+                            "black",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "rtc:SDA",
+                            "nano:A4",
+                            "purple",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "rtc:SCL",
+                            "nano:A5",
+                            "purple",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "prox:VCC",
+                            "nano:5V",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "prox:GND",
+                            "nano:GND.1",
+                            "black",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "prox:SIG",
+                            "nano:A7",
+                            "green",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:10",
+                            "drv:A0",
+                            "cyan",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:11",
+                            "drv:A1",
+                            "cyan",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:12",
+                            "drv:A2",
+                            "cyan",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:13",
+                            "drv:A3",
+                            "cyan",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:2",
+                            "drv:IN_A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:3",
+                            "drv:IN_B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:4",
+                            "drv:IN_C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:5",
+                            "drv:IN_D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:6",
+                            "drv:IN_E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:7",
+                            "drv:IN_F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:8",
+                            "drv:IN_G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "nano:9",
+                            "drv:IN_DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG0",
+                            "dig0:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig0:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig0:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig0:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig0:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig0:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig0:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig0:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig0:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG1",
+                            "dig1:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig1:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig1:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig1:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig1:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig1:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig1:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig1:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig1:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG2",
+                            "dig2:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig2:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig2:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig2:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig2:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig2:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig2:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig2:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig2:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG3",
+                            "dig3:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig3:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig3:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig3:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig3:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig3:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig3:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig3:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig3:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG4",
+                            "dig4:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig4:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig4:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig4:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig4:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig4:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig4:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig4:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig4:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG5",
+                            "dig5:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig5:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig5:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig5:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig5:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig5:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig5:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig5:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig5:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG6",
+                            "dig6:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig6:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig6:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig6:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig6:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig6:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig6:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig6:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig6:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG7",
+                            "dig7:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig7:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig7:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig7:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig7:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig7:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig7:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig7:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig7:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG8",
+                            "dig8:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig8:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig8:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig8:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig8:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig8:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig8:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig8:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig8:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG9",
+                            "dig9:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig9:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig9:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig9:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig9:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig9:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig9:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig9:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig9:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG10",
+                            "dig10:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig10:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig10:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig10:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig10:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig10:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig10:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig10:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig10:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG11",
+                            "dig11:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig11:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig11:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig11:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig11:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig11:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig11:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig11:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig11:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG12",
+                            "dig12:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig12:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig12:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig12:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig12:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig12:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig12:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig12:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig12:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG13",
+                            "dig13:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig13:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig13:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig13:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig13:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig13:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig13:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig13:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig13:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG14",
+                            "dig14:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig14:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig14:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig14:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig14:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig14:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig14:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig14:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig14:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:DIG15",
+                            "dig15:COM.1",
+                            "red",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_A",
+                            "dig15:A",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_B",
+                            "dig15:B",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_C",
+                            "dig15:C",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_D",
+                            "dig15:D",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_E",
+                            "dig15:E",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_F",
+                            "dig15:F",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_G",
+                            "dig15:G",
+                            "orange",
+                            [
+
+                            ]
+                        ],
+                        [
+                            "drv:OUT_DP",
+                            "dig15:DP",
+                            "orange",
+                            [
+
+                            ]
+                        ]
+                    ]
+}
